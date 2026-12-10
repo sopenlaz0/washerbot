@@ -1,0 +1,26 @@
+[package]
+name = "washerbot"
+version = "0.1.0"
+edition = "2024"
+description = "Telegram bot that tracks a Samsung SmartThings washer"
+
+[dependencies]
+anyhow = "1.0.105"
+chrono = "0.4.45"
+chrono-tz = "0.10.4"
+clap = { version = "4.6.10", features = ["derive"] }
+dotenvy = "0.15.7"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json", "form", "http2"] }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.54.1", features = ["full"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+[dev-dependencies]
+axum = "0.8.9"
+tempfile = "3.27.0"
+
+[profile.release]
+lto = "thin"
